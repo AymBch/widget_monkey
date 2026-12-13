@@ -1,0 +1,25 @@
+name: widget_monkey
+description: >-
+  Monkey testing for Flutter widget tests. Taps, types and goes back at random
+  until your app crashes, then shows the shortest steps to repeat it.
+version: 0.1.0
+repository: https://github.com/AymBch/widget_monkey
+issue_tracker: https://github.com/AymBch/widget_monkey/issues
+topics:
+  - testing
+  - widget-testing
+  - fuzzing
+  - monkey-testing
+
+environment:
+  sdk: ^3.11.0
+  flutter: ">=3.41.0"
+
+dependencies:
+  flutter:
+    sdk: flutter
+  flutter_test:
+    sdk: flutter
+
+dev_dependencies:
+  flutter_lints: ^6.0.0

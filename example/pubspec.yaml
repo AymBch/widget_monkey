@@ -1,0 +1,20 @@
+name: widget_monkey_example
+description: A small app with a bug for the monkey to find.
+publish_to: none
+
+environment:
+  sdk: ^3.11.0
+  flutter: ">=3.41.0"
+
+dependencies:
+  flutter:
+    sdk: flutter
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  widget_monkey:
+    path: ..
+
+flutter:
+  uses-material-design: true
