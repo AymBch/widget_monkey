@@ -91,9 +91,15 @@ extension WidgetMonkey on WidgetTester {
       final crash = result.crash;
       if (crash == null) continue;
 
+      // Fewer steps can crash at another moment, such as when the app closes,
+      // so the report must describe the crash that belongs to its steps.
+      final crashes = Map<List<MonkeyStep>, Crash>.identity();
       Future<List<MonkeyStep>?> crashesAgain(List<MonkeyStep> list) async {
         final again = await session.replay(list, strict: false);
-        return again.crash?.signature == crash.signature ? again.steps : null;
+        final repeated = again.crash;
+        if (repeated?.signature != crash.signature) return null;
+        crashes[again.steps] = repeated!;
+        return again.steps;
       }
 
       final confirmed = await crashesAgain(result.steps);
@@ -104,7 +110,7 @@ extension WidgetMonkey on WidgetTester {
               crashesAgain,
             );
       _fail(
-        crash,
+        crashes[shortest] ?? crash,
         steps: shortest,
         originalStepCount: result.steps.length,
         reproducible: confirmed != null,

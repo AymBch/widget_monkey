@@ -72,7 +72,9 @@ class _QuantityState extends State<Quantity> {
 }
 
 class Home extends StatelessWidget {
-  const Home({super.key});
+  const Home({super.key, this.saving = const Duration(seconds: 1)});
+
+  final Duration saving;
 
   @override
   Widget build(BuildContext context) => Scaffold(
@@ -81,7 +83,7 @@ class Home extends StatelessWidget {
         TextButton(
           onPressed: () => Navigator.push(
             context,
-            MaterialPageRoute<void>(builder: (_) => const SlowSave()),
+            MaterialPageRoute<void>(builder: (_) => SlowSave(saving)),
           ),
           child: const Text('Open'),
         ),
@@ -93,7 +95,9 @@ class Home extends StatelessWidget {
 
 /// Crashes when the user leaves before saving is done.
 class SlowSave extends StatefulWidget {
-  const SlowSave({super.key});
+  const SlowSave(this.saving, {super.key});
+
+  final Duration saving;
 
   @override
   State<SlowSave> createState() => _SlowSaveState();
@@ -103,7 +107,7 @@ class _SlowSaveState extends State<SlowSave> {
   bool _saved = false;
 
   Future<void> _save() async {
-    await Future<void>.delayed(const Duration(seconds: 1));
+    await Future<void>.delayed(widget.saving);
     setState(() => _saved = true);
   }
 

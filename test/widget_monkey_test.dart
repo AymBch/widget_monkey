@@ -67,6 +67,22 @@ void main() {
       ]);
     });
 
+    testWidgets('a crash that moves to the end when shortened', (tester) async {
+      // Saving is slow enough for the monkey to leave the screen and go on, so
+      // the first crash comes in the middle of a run. The shortest steps only
+      // crash when the app is closed, and the report has to say so.
+      final failure = await _crash(
+        tester,
+        () => _app(const Home(saving: Duration(seconds: 3))),
+      );
+      expect(failure.originalStepCount, lessThan(50));
+      expect(failure.steps, const [
+        MonkeyStep.tap('Open'),
+        MonkeyStep.tap('Save'),
+      ]);
+      expect(failure.message, contains('3. close the app'));
+    });
+
     testWidgets('an overflow caused by long text', (tester) async {
       final failure = await _crash(tester, () => _app(const Echo()));
       expect(failure.message, contains('overflowed'));
