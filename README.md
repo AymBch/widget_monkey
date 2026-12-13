@@ -6,6 +6,8 @@ steps it found to repeat the crash.
 
 You don't write any steps, and you don't need an emulator.
 
+![The monkey taps around a small app, finds a crash, and shows the two taps that cause it.](https://raw.githubusercontent.com/AymBch/widget_monkey/main/doc/demo.gif)
+
 ## Install
 
 ```sh
